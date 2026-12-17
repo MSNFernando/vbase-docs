@@ -13,7 +13,7 @@ The page lists every tenancy with its owners, members, VMs, vCPUs, memory, stora
 
 **New tenancy** asks for a name, a short name (lower-case letters, digits and hyphens; it can't change later) and, optionally, the **owner's email**.
 
-- With an owner's email, vBase makes a one-time invitation link for that person as the tenancy's owner. Copy it and send it to them: it works once and expires in 7 days. vBase doesn't email it for you.
+- With an owner's email, vBase invites that person as the tenancy's owner. When platform email is set up it emails them the link; the link is also shown once so you can copy and send it yourself. It works once and expires in 7 days.
 - Tick **keep me as an admin** to stay in the tenancy yourself; otherwise you aren't a member of it.
 - Without an owner's email, you become its owner, as before.
 
