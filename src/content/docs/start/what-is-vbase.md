@@ -11,6 +11,8 @@ vBase turns ordinary x86-64 servers into a private cloud, with the services you'
 - **Private networks**: VPCs and subnets, outbound internet, and firewalls on every VM.
 - **Storage**: block volumes and S3-compatible object storage on Ceph, spread over the servers' own disks.
 - **Managed PostgreSQL** with continuous backups and point-in-time restore.
+- **Secrets Manager**: API keys and passwords delivered into a VM's memory, never stored on its disk.
+- **File sharing** (Beta): shared folders and documents edited together in the browser.
 - **vStrata**, the web console, and an **API** for scripts and AI tools.
 
 ## How it fits together

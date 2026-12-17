@@ -38,3 +38,19 @@ Changes apply within seconds, without restarting anything. Choose a VM's firewal
 :::note
 Managed databases aren't filtered by firewalls yet: they're reachable from their own VPC only.
 :::
+
+## Test a connection
+
+**Firewalls › Test a connection** (also on a VM's page) answers "why can't A reach B?". Choose a source (a VM, a subnet or an outside address), a destination (a VM or an outside address), a protocol and a port. You get a verdict, and each step in order (the source's outbound rules, the router, the destination's inbound rules) with the rule that decided it, or "default deny".
+
+It reads vBase's own rules and sends no packets. So it can't tell whether a service is listening or a firewall inside the VM is blocking, and it doesn't cover Web publishing, VPNs or Tailscale. "Allowed" means vBase's rules let the traffic through, not that the service answers. The Viewer role is enough.
+
+## A VM's Firewall tab
+
+The **Firewall** tab on a VM's page shows what its host is enforcing right now:
+
+- **In sync**, or a list of differences when what's running isn't what vBase would set now (ask your platform admin to re-apply).
+- **Rules in effect**, each with how many new connections it let in and when it last matched. Replies aren't counted.
+- Counters for what was dropped: **default deny** (no rule allowed it) and **anti-spoof** (the VM sent from an address it doesn't own).
+
+The tab is unavailable while the VM is stopped or its host is offline.
