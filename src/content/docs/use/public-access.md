@@ -13,7 +13,7 @@ sidebar:
 | One port on a VM (SSH, a game server, a VPN) | A **port forward** on vBase's shared public address |
 | A whole public address for a VM | A **floating IP** (Beta) |
 
-Everything is still bound by the VM's [firewall](/use/firewalls/).
+Everything is still bound by the VM's [firewall](/use/firewalls/). Port forwards and floating IPs need a VM in a **public** subnet, and the Operator role or higher.
 
 ## Port forwards
 
