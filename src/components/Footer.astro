@@ -1,28 +1,91 @@
 ---
-// Starlight's footer (edit link, last updated, previous/next), then ONECOMET's line
+// Starlight's footer (edit link, pagination), then links to the website and the licence line on every page.
 import Default from '@astrojs/starlight/components/Footer.astro';
+import logo from '../assets/onecomet-logo.png';
+import { WEBSITE, WEBSITE_LABEL, WEBSITE_LINKS } from './site';
 const year = new Date().getFullYear();
 ---
 
 <Default><slot /></Default>
-<p class="onecomet">
-	<span>vBase by <a href="https://onecomet.co.nz">ONECOMET</a></span>
-	<span>© {year} ONECOMET</span>
-	<span>Docs licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
-	<a href="https://github.com/MSNFernando/vbase-releases/releases">Releases</a>
-</p>
+<div class="vb-site-row not-content">
+	<a class="vb-site-back" href={WEBSITE}>
+		<img class="vb-site-logo" src={logo.src} alt="" width="28" height="28" />
+		<span>← Back to {WEBSITE_LABEL}</span>
+	</a>
+	<nav aria-label="vBase website">
+		{WEBSITE_LINKS.map(({ label, href }) => <a href={href}>{label}</a>)}
+	</nav>
+	<p class="vb-legal">© {year} <a href="https://onecomet.co.nz">ONECOMET</a>. Docs licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</div>
 
 <style>
-	.onecomet {
+	.vb-site-row {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.25rem 1.25rem;
-		margin-top: 2rem;
-		padding-top: 1rem;
-		border-top: 1px solid var(--sl-color-hairline);
-		font-size: var(--sl-text-xs);
-		color: var(--sl-color-gray-3);
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem 1.125rem;
+		margin-top: 3rem;
+		padding-block: 1.75rem;
+		border-top: 1px solid var(--vb-line);
 	}
-	.onecomet a { color: var(--sl-color-gray-2); }
-	.onecomet a:hover { color: var(--sl-color-accent); }
+	/* On the homepage the row is the page's footer: full width, on the card colour. */
+	:global([data-has-hero]) .vb-site-row {
+		margin-top: 0;
+		border-image: conic-gradient(var(--vb-line) 0 0) 1 0 0 / 1px 0 0 / 0 100vmax;
+		background: var(--vb-surface);
+		box-shadow: 0 0 0 100vmax var(--vb-surface);
+		clip-path: inset(0 -100vmax -100vmax);
+	}
+	.vb-site-back {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.625rem;
+		min-height: 2.75rem;
+		font-weight: 700;
+		color: var(--vb-ink);
+		text-decoration: none;
+	}
+	.vb-site-logo {
+		width: 1.75rem;
+		height: 1.75rem;
+		border-radius: 50%;
+	}
+	.vb-legal {
+		flex-basis: 100%;
+		margin: 0;
+		font-size: 0.8125rem;
+		color: var(--vb-muted);
+	}
+	.vb-legal a {
+		color: inherit;
+	}
+	nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1.375rem;
+	}
+	nav a {
+		min-height: 2.25rem;
+		display: inline-flex;
+		align-items: center;
+		font-size: 0.90625rem;
+		color: var(--vb-text);
+		text-decoration: none;
+	}
+	.vb-site-back:hover,
+	nav a:hover {
+		color: var(--sl-color-accent);
+	}
+	@media (max-width: 49.99rem) {
+		.vb-site-row {
+			flex-direction: column;
+			align-items: flex-start;
+			padding-block: 1.25rem;
+		}
+		nav {
+			gap: 0.25rem 1.125rem;
+			font-size: 0.875rem;
+		}
+	}
 </style>

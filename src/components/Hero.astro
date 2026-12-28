@@ -1,0 +1,144 @@
+---
+// Starlight's splash hero, laid out as: kicker, title, tagline, the big search box and
+// the actions on the left; the hero's `image.html` (a code sample) on the right. It still reads everything from
+// the page's `hero` frontmatter.
+import { LinkButton } from '@astrojs/starlight/components';
+import SearchButton from './SearchButton.astro';
+
+const { data } = Astro.locals.starlightRoute.entry;
+const { title = data.title, tagline, image, actions = [] } = data.hero || {};
+const html = image && 'html' in image ? image.html : undefined;
+---
+
+<div class="vb-hero not-content">
+	<div class="vb-copy">
+		<p class="vb-kicker">vBase docs</p>
+		<h1 id="_top" data-page-title set:html={title} />
+		{tagline && <p class="vb-tagline" set:html={tagline} />}
+		<SearchButton />
+		{actions.length > 0 && (
+			<div class="vb-actions">
+				{actions.map(({ attrs: { class: className, ...attrs } = {}, icon, link: href, text, variant }) => (
+					<LinkButton {href} {variant} icon={icon?.name} class:list={[className]} {...attrs}>
+						{text}
+						{icon?.html && <Fragment set:html={icon.html} />}
+					</LinkButton>
+				))}
+			</div>
+		)}
+	</div>
+	{html && <div class="vb-hero-html" set:html={html} />}
+</div>
+
+<style>
+	.vb-hero {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: 3.5rem;
+		align-items: center;
+		padding-block: 2.5rem 4rem;
+		/* A full-width band behind the hero. */
+		background: var(--vb-surface);
+		box-shadow: 0 0 0 100vmax var(--vb-surface);
+		clip-path: inset(-100vmax -100vmax 0);
+		border-bottom: 1px solid transparent;
+		border-image: conic-gradient(var(--vb-line) 0 0) 0 0 1 / 0 0 1px / 0 100vmax;
+	}
+	.vb-copy {
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+		min-width: 0;
+	}
+	.vb-kicker {
+		margin: 0;
+		font-size: 0.8125rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--vb-green-ink);
+	}
+	h1 {
+		margin: 0;
+		font-size: 3.25rem;
+		line-height: 1.05;
+		letter-spacing: -0.027em;
+		font-weight: 800;
+		color: var(--vb-ink);
+	}
+	h1 :global(em) {
+		font-style: normal;
+		color: var(--vb-green-ink);
+	}
+	.vb-tagline {
+		margin: 0;
+		font-size: 1.125rem;
+		line-height: 1.55;
+		color: var(--vb-text-soft);
+		max-width: 52ch;
+	}
+	.vb-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		align-items: center;
+	}
+	.vb-actions :global(.sl-link-button) {
+		min-height: 3rem;
+		margin: 0;
+		padding: 0 1.375rem;
+		font-size: 1rem;
+		font-weight: 700;
+	}
+	.vb-actions :global(.sl-link-button.primary) {
+		background: var(--vb-button);
+		border-color: var(--vb-button);
+		color: var(--vb-button-text);
+	}
+	.vb-actions :global(.sl-link-button.primary:hover) {
+		background: var(--vb-button-hover);
+		border-color: var(--vb-button-hover);
+	}
+	.vb-actions :global(.sl-link-button.minimal) {
+		padding: 0 0.875rem;
+		color: var(--vb-ink);
+	}
+	.vb-hero-html {
+		min-width: 0;
+	}
+	@media (max-width: 49.99rem) {
+		.vb-hero {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 1rem;
+			padding-block: 0.5rem 2rem;
+		}
+		.vb-copy {
+			gap: 1rem;
+		}
+		.vb-kicker {
+			font-size: 0.78125rem;
+		}
+		h1 {
+			font-size: 2.125rem;
+			line-height: 1.08;
+			letter-spacing: -0.024em;
+		}
+		.vb-tagline {
+			font-size: 1rem;
+		}
+		.vb-actions {
+			flex-direction: column;
+			align-items: stretch;
+			gap: 0;
+		}
+		.vb-actions :global(.sl-link-button) {
+			justify-content: center;
+		}
+		.vb-actions :global(.sl-link-button.primary) {
+			margin-bottom: 1rem;
+		}
+		.vb-actions :global(.sl-link-button.minimal) {
+			min-height: 2.75rem;
+		}
+	}
+</style>

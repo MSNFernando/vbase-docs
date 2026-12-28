@@ -1,0 +1,20 @@
+---
+// Starlight's mobile menu footer (theme switch), then a link back to the website.
+import Default from '@astrojs/starlight/components/MobileMenuFooter.astro';
+import { WEBSITE, WEBSITE_LABEL } from './site';
+---
+
+<Default />
+<a class="vb-menu-site" href={WEBSITE}>← Back to {WEBSITE_LABEL}</a>
+
+<style>
+	.vb-menu-site {
+		display: flex;
+		align-items: center;
+		min-height: 2.75rem;
+		margin-bottom: 1rem;
+		font-weight: 700;
+		color: var(--vb-ink);
+		text-decoration: none;
+	}
+</style>

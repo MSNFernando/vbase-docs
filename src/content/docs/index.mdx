@@ -2,45 +2,113 @@
 title: vBase docs
 description: Use vBase, the ONECOMET cloud platform, or run it on your own servers.
 template: splash
+editUrl: false
+lastUpdated: false
 hero:
-  tagline: VMs, private networks with firewalls, storage and managed PostgreSQL. Use it in your own tenancy, or run the whole cloud on your own servers.
+  title: Servers, networks and storage in <em>your own</em> cloud.
+  tagline: VMs, private networks with firewalls, storage and managed PostgreSQL, from a web console or an API. Use it in your own tenancy, or run the whole cloud on your own servers.
+  image:
+    html: |
+      <div class="vb-code">
+        <div class="vb-code-head"><span>Launch a VM</span><span class="vb-code-badge">API</span></div>
+        <pre><span class="vb-c-cmd">curl</span> <span class="vb-wide">"$VBASE_URL/api/v1/tenants/$TENANT_ID/vms"</span><span class="vb-narrow">"$VBASE_URL/…/vms"</span> \
+        -H <span class="vb-c-str">"Authorization: Bearer $VBASE_TOKEN"</span> \
+        -H <span class="vb-c-str">"Content-Type: application/json"</span> \
+        -d <span class="vb-c-str vb-wide">'{ "name": "web-01",
+              "imageId": "…", "subnetId": "…",
+              "instanceType": "t3.micro",
+              "sshPublicKey": "ssh-ed25519 …" }'</span><span class="vb-c-str vb-narrow">'{ "name": "web-01", … }'</span></pre>
+        <div class="vb-code-foot vb-wide"><code class="vb-c-cmd">202</code><code>"jobId": "…"</code></div>
+      </div>
   actions:
-    - text: Get started
-      link: /get-started/overview/
+    - text: Put a web app online
+      link: /get-started/quickstart/
       icon: right-arrow
     - text: Run vBase yourself
       link: /start/what-is-vbase/
       variant: minimal
 ---
 
-import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import { LinkCard } from '@astrojs/starlight/components';
 
-## Use vBase
+<div class="vb-home not-content">
 
-For anyone with a tenancy: everything is done in the web console or the API.
+<section class="vb-sec">
+  <div class="vb-sec-head">
+    <p class="vb-k">Get started</p>
+    <h2 class="vb-h2">Your first web app in three steps</h2>
+  </div>
+  <div class="vb-grid vb-steps">
+    <LinkCard title="How vBase works" href="/get-started/overview/" description="Your tenancy, and how networks, firewalls, VMs, storage and databases fit together." />
+    <LinkCard title="Sign in" href="/get-started/sign-in/" description="Accept your invitation, set up two-factor sign-in and find your way around." />
+    <LinkCard title="Put a web app online" href="/get-started/quickstart/" description="Make a network, start a Linux VM and publish it on HTTPS at your own domain." />
+  </div>
+</section>
 
-<CardGrid>
-  <Card title="Get started" icon="rocket">
-    [How it works](/get-started/overview/), [sign in](/get-started/sign-in/), and [put a web app online](/get-started/quickstart/).
-  </Card>
-  <Card title="Guides" icon="open-book">
-    [Virtual machines](/guides/virtual-machines/), [storage](/guides/object-storage/), [web publishing](/guides/web-publishing/), [backups](/guides/backups/), [your team](/guides/people/).
-  </Card>
-  <Card title="API" icon="seti:json">
-    [Conventions](/api/overview/), [examples](/api/examples/) and [tools](/api/tools/), including [AI agents](/guides/ai-agents/).
-  </Card>
-  <Card title="Something wrong?" icon="warning">
-    [Errors and common problems](/errors/), and [what isn't available yet](/not-available/).
-  </Card>
-</CardGrid>
+<section class="vb-sec">
+  <div class="vb-sec-head">
+    <p class="vb-k">Guides</p>
+    <h2 class="vb-h2">Build the rest of your cloud</h2>
+  </div>
+  <div class="vb-grid vb-guides">
+    <LinkCard title="Virtual machines" href="/guides/virtual-machines/" description="Launch, connect to and look after Linux and Windows VMs." />
+    <LinkCard title="Networks and firewalls" href="/use/vpcs-and-subnets/" description="Private networks, subnets, and who can reach what." />
+    <LinkCard title="Websites and HTTPS" href="/guides/web-publishing/" description="Publish an app on a VM at your own domain, with a certificate." />
+    <LinkCard title="Object storage" href="/guides/object-storage/" description="S3 buckets and access keys for files, media and backups." />
+    <LinkCard title="Databases" href="/use/databases/" description="Managed PostgreSQL with daily backups and restore to a point in time." />
+    <LinkCard title="Backups and snapshots" href="/guides/backups/" description="Protect a VM, and get your data back." />
+    <LinkCard title="People and roles" href="/guides/people/" description="Invite your team and choose what each person can do." />
+    <LinkCard title="Move an app to vBase" href="/guides/moving-an-app/" description="Plan the move, copy the data and switch over." />
+  </div>
+</section>
 
-## Run vBase on your own servers
+<section class="vb-sec">
+  <div class="vb-band">
+    <div class="vb-band-copy">
+      <p class="vb-k">Self-hosted</p>
+      <h2 class="vb-h2">Run vBase on your own servers</h2>
+      <p>For the people who install and look after the platform: from the USB stick and first boot to tenancies, drives and updates.</p>
+      <a class="vb-band-link vb-wide" href="/start/what-is-vbase/">What vBase is →</a>
+    </div>
+    <ul class="vb-list">
+      <li><a href="/start/requirements/"><strong>Install</strong><span>Hardware, the USB stick, first boot</span></a></li>
+      <li><a href="/network/plan/"><strong>Plan your network</strong><span>Addresses and the router</span></a></li>
+      <li><a href="/operate/tenancies/"><strong>Run the platform</strong><span>Tenancies, storage, updates</span></a></li>
+      <li><a href="/troubleshooting/cant-reach-the-console/"><strong>Troubleshooting</strong><span>Console, boot, passwords, disk space</span></a></li>
+    </ul>
+    <a class="vb-band-link vb-narrow" href="/start/what-is-vbase/">What vBase is →</a>
+  </div>
+</section>
 
-For the people who install and look after the platform.
+<section class="vb-sec">
+  <div class="vb-api">
+    <a class="vb-api-card" href="/api/overview/">
+      <span class="vb-k">API</span>
+      <span class="vb-api-title">vBase API</span>
+      <span>Sign in with a token, follow long-running jobs and handle errors. Most of what the console does, from your own scripts.</span>
+      <code>{'https://<your console>/api/v1/'}</code>
+      <span class="vb-api-go">Read the conventions →</span>
+    </a>
+    <div class="vb-grid vb-api-links">
+      <LinkCard title="API examples" href="/api/examples/" description="curl for the common jobs, from listing VMs to publishing a web app." />
+      <LinkCard title="API tokens" href="/use/api-tokens/" description="Make a token, choose its role and revoke it." />
+      <LinkCard title="AI agents" href="/guides/ai-agents/" description="Connect Claude Code or another agent to your tenancy, safely." />
+      <LinkCard title="API tools" href="/api/tools/" description="The llms.txt guide, a command-line client and the Claude skill." />
+    </div>
+  </div>
+</section>
 
-<CardGrid>
-  <LinkCard title="Install" href="/start/requirements/" description="Hardware, the USB stick and first boot." />
-  <LinkCard title="Plan your network" href="/network/plan/" description="Addresses and the router, before you install." />
-  <LinkCard title="Run the platform" href="/operate/tenancies/" description="Tenancies, email, storage, drives, power and updates." />
-  <LinkCard title="Troubleshooting" href="/troubleshooting/cant-reach-the-console/" description="Console, boot, services, passwords and disk space." />
-</CardGrid>
+<section class="vb-sec vb-sec-last">
+  <div class="vb-help">
+    <div class="vb-help-copy">
+      <strong>Something not working?</strong>
+      <span>Look up the message you see, or check what vBase doesn't do yet.</span>
+    </div>
+    <div class="vb-help-actions">
+      <a class="vb-btn-outline" href="/errors/">Errors and common problems</a>
+      <a class="vb-btn-plain" href="/not-available/">Not available yet</a>
+    </div>
+  </div>
+</section>
+
+</div>
