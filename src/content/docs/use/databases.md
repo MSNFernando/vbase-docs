@@ -13,6 +13,22 @@ It accepts connections only from inside its VPC, over TLS. Connect from a VM in 
 - Inside a server, create **databases** and **users**, and give each user read or read-write access to the databases it needs. Give each application its own user rather than the admin password.
 - The **query editor** runs SQL from the browser: read-only by default, with write mode for operators. Every run is in the activity log.
 
+## Version and extensions
+
+New servers run **PostgreSQL 17**. That is the only version on offer for now.
+
+You can turn on these extensions yourself: `postgis`, `postgis_topology`, `postgis_raster`, `vector` (pgvector), `pg_trgm`, `btree_gist`, `btree_gin`, `fuzzystrmatch`, `uuid-ossp`, `pgcrypto`, `hstore`, `citext` and `unaccent`.
+
+Connect to the database that needs the extension as the **admin user**, or use the query editor in write mode, and run:
+
+```sql
+SELECT vbase.create_extension('postgis');
+```
+
+It answers with the extension's version. Use `vbase.drop_extension` to remove one. A plain `CREATE EXTENSION postgis` is refused, because the admin user isn't a superuser.
+
+When you move a database that uses extensions, turn them on in the new database first, then restore your dump. `pg_restore` then reports `must be owner of extension` for each of them. Those messages are harmless.
+
 ## Backups
 
 A new database has backups from the start:
