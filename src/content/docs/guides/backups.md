@@ -30,7 +30,7 @@ On the same page, under **Schedule**, select **Set up**. Choose the hour, the ti
 
 ## Get data back
 
-**Launch a copy** (VMs) makes a second VM from the snapshot and leaves the original alone. It's the safe way to get a few files back or to try an upgrade. It gets its own address, but inside it is identical (same hostname and keys), so tick **Start with the network unplugged** if two of them side by side would cause trouble, and look around through the console.
+**Launch a copy** (VMs) makes a second VM from the snapshot and leaves the original alone. It's the safe way to get a few files back or to try an upgrade. It gets its own address, but inside it is identical (same hostname and keys), so tick **Start with the network unplugged** if two of them side by side would cause trouble, and look around through the console. A copy of an Ubuntu VM needs [one change on the original first](/guides/resize-a-vm/#1-prepare-the-network-settings-ubuntu), or it starts with no network.
 
 **New volume from it** (volume snapshots) makes a new volume with the data as it was. Attach it and copy out what you need.
 
