@@ -1,6 +1,6 @@
 # vBase docs
 
-Setup, operating and troubleshooting guides for **vBase**, the ONECOMET private cloud platform.
+Guides for people who use **vBase**, the ONECOMET cloud platform, and for those who run it on their own servers.
 Published at **https://vbase.docs.onecomet.co.nz**.
 
 Built with [Starlight](https://starlight.astro.build). Pages are Markdown files in

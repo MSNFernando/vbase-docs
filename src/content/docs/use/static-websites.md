@@ -7,7 +7,7 @@ sidebar:
 
 A bucket can be a website. Upload your site's files (HTML, CSS, JavaScript, images), turn on **Website**, and vBase serves them over HTTPS: at the bucket's own address, `https://bucket.sites.example.co.nz`, and at your own domains. Certificates come from Let's Encrypt and renew by themselves.
 
-It's for sites with no code on a server: company pages, documentation, landing pages, and apps built with React, Vue or Svelte (single-page apps). Anything that runs on a server stays on a VM, published with **Web publishing**.
+It's for sites with no code on a server: company pages, documentation, landing pages, and apps built with React, Vue or Svelte (single-page apps). Anything that runs on a server stays on a VM, published with [Web publishing](/guides/web-publishing/). A website can also [send a path such as `/api` to a VM](/guides/web-publishing/#send-a-path-on-a-website-to-a-vm). Turning a website on needs the Operator role; turning it off needs Admin.
 
 :::note[The bucket stays private]
 Only website visitors can read the files, through vBase's web edge. The bucket isn't public on the S3 API: listing it or reading files with S3 tools still needs a key.
@@ -28,7 +28,7 @@ The site's address appears at once. Its certificate takes a minute or two the fi
 
 ## 2. Upload the site
 
-On the bucket's **Access** tab, create a key that can **read and write** this bucket only. Keep its secret safe: it's shown once.
+On the **Object Storage** page, [create an access key](/guides/object-storage/#make-an-access-key) that can **read and write** this bucket only. Keep its secret safe: it's shown once.
 
 Then sync your built site's folder (`dist`, `build` or `public`, depending on your tool) with the [AWS CLI](https://aws.amazon.com/cli/):
 

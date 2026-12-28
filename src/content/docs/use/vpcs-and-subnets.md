@@ -17,6 +17,8 @@ One VPC per environment (`prod`, `staging`): web servers in a public subnet, dat
 
 ## In the console
 
+Creating VPCs and subnets needs the Operator role; deleting them needs Admin. A VPC must be empty of subnets, and a subnet empty of VMs and databases, before you delete it. [The quickstart](/get-started/quickstart/) walks through making both.
+
 **Networking › VPCs** lists them; open one to add subnets. **Networking › Subnets** shows every subnet across your VPCs, with the addresses used and free. When you launch a VM or create a database without a VPC yet, you can create one from the same page.
 
 ## Reach a VPC from your office (LAN access)

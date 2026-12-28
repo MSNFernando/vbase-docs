@@ -5,7 +5,9 @@ sidebar:
   order: 3
 ---
 
-**Databases** gives you a PostgreSQL server of your own, in a subnet of your VPC, managed by vBase.
+**Databases** gives you a PostgreSQL server of your own, in a subnet of your VPC, managed by vBase. Creating and deleting one, and managing its users, needs the Admin role.
+
+It accepts connections only from inside its VPC, over TLS. Connect from a VM in the same VPC with the address and connection string on the database's page.
 
 - The **admin password** is shown once when the server is created. vBase doesn't keep it: if it's lost, set a new one.
 - Inside a server, create **databases** and **users**, and give each user read or read-write access to the databases it needs. Give each application its own user rather than the admin password.
