@@ -11,7 +11,7 @@ Select **Launch VM** (Operator or higher). The steps are name, image, instance t
 
 - **Name:** lower-case letters, digits and hyphens. A Windows computer name is at most 15 characters.
 - **Image:** the operating system. **Compute › Images** lists what's ready. vBase's catalogue includes Ubuntu, Debian, Rocky Linux and Alpine. If the one you want isn't ready, ask your provider.
-- **Instance type:** the size (below). **You can't change it later**, so leave some room.
+- **Instance type:** the size (below). To change it later you [move to a larger copy](/guides/resize-a-vm/), which takes a short outage, so leave some room.
 - **Storage:** the root disk size, up to four extra data disks, and SSD or HDD where your cloud offers both.
 - **Network:** a subnet in one of your VPCs, and one to five [firewalls](/use/firewalls/). The VM keeps the address it gets.
 - **Access:** Linux VMs take [SSH keys](/guides/ssh-keys/). Windows VMs take an Administrator password of 12 to 127 characters, using at least three of lower case, upper case, digits and symbols.

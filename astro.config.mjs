@@ -33,6 +33,7 @@ export default defineConfig({
 					{ label: 'Compute', items: [
 						{ slug: 'guides/virtual-machines' },
 						{ slug: 'guides/ssh-keys' },
+						{ slug: 'guides/resize-a-vm' },
 						{ slug: 'guides/updates' },
 						{ slug: 'use/secrets' },
 					] },

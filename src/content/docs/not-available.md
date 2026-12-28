@@ -8,7 +8,7 @@ Don't build a plan around these.
 | Not available | Instead |
 |---|---|
 | **DNS hosting** (the DNS menu entry is a placeholder) | Keep your domain's DNS where it is |
-| **Changing a VM's size** | Launch a new VM, or [launch a copy](/guides/backups/#get-data-back) from a snapshot with a different instance type |
+| **Changing a VM's size in place** | [Move it to a larger instance type](/guides/resize-a-vm/) by launching a copy |
 | **Lite (container) databases** | Managed [PostgreSQL](/use/databases/), or run a database on a VM |
 | **Read replicas** | |
 | **Keeping a database's backups after you delete it** | Restore to a new database first |
