@@ -74,9 +74,10 @@ Some software has its own memory settings, such as PostgreSQL, Java apps and con
 
 After a few days without problems:
 
-1. On the new VM's **Snapshots** tab, select **Flatten**. It gives the copy its own data, and the original can't be deleted until it's done. The VM keeps running.
-2. Delete the original (Admin or higher). This also deletes its snapshots.
-3. If it had block volumes, they're detached and kept. Delete them once you're sure the new VM has the data.
+1. On the **new** VM's **Snapshots** tab, select **Flatten** and wait for it to finish. It gives the copy its own data. The VM keeps running.
+2. On the **original** VM's **Snapshots** tab, delete its snapshots (Admin or higher). Do this before deleting the VM, or the delete can fail.
+3. Delete the original (Admin or higher).
+4. If it had block volumes, they're detached and kept. Delete them once you're sure the new VM has the data.
 
 ## Only need more disk space?
 
