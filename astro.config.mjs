@@ -13,7 +13,12 @@ export default defineConfig({
 			logo: { src: './src/assets/onecomet-logo.png', alt: 'ONECOMET', replacesTitle: false },
 			favicon: '/favicon.png',
 			customCss: ['./src/styles/theme.css'],
-			components: { Footer: './src/components/Footer.astro' },
+			components: {
+				Header: './src/components/Header.astro',
+				Hero: './src/components/Hero.astro',
+				Footer: './src/components/Footer.astro',
+				MobileMenuFooter: './src/components/MobileMenuFooter.astro',
+			},
 			social: [{ icon: 'github', label: 'vBase releases', href: 'https://github.com/MSNFernando/vbase-releases' }],
 			editLink: { baseUrl: 'https://github.com/MSNFernando/vbase-docs/edit/main/' },
 			lastUpdated: true,
