@@ -53,7 +53,7 @@ No data disk yet? Leave out `--data-disk`. Run the command again with it later: 
 sudo vbase-home mode on
 ```
 
-Sign in to the console again and it opens on **Home**. `sudo vbase-home mode off` hides the page; your apps and folders keep running.
+Sign in to the console again and it opens on **Home**. For checking it, fixing problems and turning it off, see [Turn on home mode](/home/turn-on/).
 
 ## On a server with little memory
 
