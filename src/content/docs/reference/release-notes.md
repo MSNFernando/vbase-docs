@@ -20,6 +20,7 @@ Merged since 2026.1.2; they reach your servers with the next release.
 - **Platform › Tenancies**: create a tenancy with its owner invited, quotas, suspend and close; and moving a VPC to another tenancy. See [Tenancies](/operate/tenancies/).
 - **LAN access** for a VPC. See [VPCs and subnets](/use/vpcs-and-subnets/#reach-a-vpc-from-your-office-lan-access).
 - vBase's control plane and node agent now run on **Java 25**.
+- **vBase at home (Beta)**: one server with ordinary disks, a Home page, shared folders and Jellyfin. See [vBase at home](/home/overview/).
 
 ## 2026.1.2 (2 December 2026)
 

@@ -1,5 +1,5 @@
 ---
-// Starlight's header with the ONECOMET logo and title, two docs links and a link back to the website.
+// Starlight's header with the ONECOMET logo and title, three docs links and a link back to the website.
 // Starlight's own Search and ThemeSelect are kept; on phones the theme switch is in the menu (MobileMenuFooter).
 import Search from 'virtual:starlight/components/Search';
 import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
@@ -20,6 +20,7 @@ const { siteTitleHref } = Astro.locals.starlightRoute;
 	<nav class="vb-nav sl-hidden md:sl-flex print:hidden" aria-label="Site">
 		<a href="/guides/virtual-machines/">Guides</a>
 		<a href="/api/overview/">API</a>
+		<a href="/home/overview/">At home</a>
 		<a class="vb-site" href={WEBSITE} target="_blank" rel="noopener">{WEBSITE_LABEL} <span aria-hidden="true">↗︎</span></a>
 		<ThemeSelect />
 	</nav>
