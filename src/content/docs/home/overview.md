@@ -33,4 +33,4 @@ vBase at home turns one PC or small server into a home server: shared folders fo
 - Make a second copy of your files on another disk or server.
 - Use a graphics card to convert video.
 
-Next: [set up a home server](/home/set-up/).
+Next: [set up a home server](/home/set-up/), then [turn on home mode](/home/turn-on/).

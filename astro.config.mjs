@@ -74,6 +74,7 @@ export default defineConfig({
 				{ label: 'vBase at home', collapsed: true, items: [
 					{ slug: 'home/overview' },
 					{ slug: 'home/set-up' },
+					{ slug: 'home/turn-on' },
 					{ slug: 'home/apps' },
 					{ slug: 'home/shared-folders' },
 					{ slug: 'home/backups' },
