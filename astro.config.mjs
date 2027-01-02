@@ -71,6 +71,13 @@ export default defineConfig({
 					{ slug: 'errors' },
 					{ slug: 'not-available' },
 				] },
+				{ label: 'vBase at home', collapsed: true, items: [
+					{ slug: 'home/overview' },
+					{ slug: 'home/set-up' },
+					{ slug: 'home/apps' },
+					{ slug: 'home/shared-folders' },
+					{ slug: 'home/backups' },
+				] },
 				{ label: 'Run vBase on your own servers', collapsed: true, items: [
 					{ label: 'Install', items: [
 						{ slug: 'start/what-is-vbase' },
